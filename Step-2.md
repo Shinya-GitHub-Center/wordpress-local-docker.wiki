@@ -52,7 +52,7 @@ define( 'WP_HOME', getenv_docker('WORDPRESS_WP_HOME', 'http://localhost') );
 define( 'WP_SITEURL', getenv_docker('WORDPRESS_WP_SITEURL', 'http://localhost') );
 ```
 9. Re-generate auth keys and paste them into `wp-config.php` file
-10. Add the following keys and values to the `.env` file (If you are using my wordpress-simulocal-docker, please replace the localhost name with your unique loopback IP address)
+10. Add the following keys and values to the `.env` file (If you are using my [wordpress-simulocal-docker](https://github.com/Shinya-GitHub-Center/wordpress-simulocal-docker), please replace the localhost name with your unique loopback IP address)
 ```
 WORDPRESS_WP_HOME="http://localhost"
 WORDPRESS_WP_SITEURL="http://localhost"
@@ -65,7 +65,7 @@ WORDPRESS_WP_SITEURL="http://localhost"
 docker compose down
 docker compose up -d
 ```
-* @your browser (If you are using my wordpress-simulocal-docker, please replace the localhost name with your unique loopback IP address)
+* @your browser (If you are using my [wordpress-simulocal-docker](https://github.com/Shinya-GitHub-Center/wordpress-simulocal-docker), please replace the localhost name with your unique loopback IP address)
 ```
 http://localhost/wp-admin
 ```
