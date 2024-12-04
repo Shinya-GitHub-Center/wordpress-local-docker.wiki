@@ -2,22 +2,22 @@
 
 ## Preparation
 - You need locally deployed WordPress projects beforehands. I highly recommend to use my [docker version](https://github.com/Shinya-GitHub-Center/wordpress-local-docker) to install into your local machine. (If you prefer to test multiple WordPress environment at the same time, [this](https://github.com/Shinya-GitHub-Center/wordpress-simulocal-docker) gonna fit you!)
-- You need a proprietary CLI tool provided from each clould vendors. Please use [awscli](https://github.com/Shinya-GitHub-Center/awscli-docker) for AWS server, and [azucli](https://github.com/Shinya-GitHub-Center/azucli-docker) for Azure server.
+- You need a proprietary CLI tool provided from each clould vendors. Please use [awscli](https://github.com/Shinya-GitHub-Center/awscli-docker) for AWS server.
 - You need mysql-client installed into your local machine (not in the docker container, but in the host computer)
 - I recommend to match the php version (8.1 is advisable as of Nov 2023) between cloud and local wordpress environment.
 
 ## Procedure
 
-1. Export dump file on the cloud server, copying the dump file into your local machine (`workdir` folder@awscli or azucli container)
+1. Export dump file on the cloud server, copying the dump file into your local machine (`workdir` folder@awscli container)
 
-* @awscli or azucli container (database username is the one you created upon WordPress installation at cloud server)
+* @awscli container (database username is the one you created upon WordPress installation at cloud server)
 ```
 ssh db 'mysqldump -u <db_user_name> -p<password> --single-transaction --no-tablespaces <database_name>' > cloud_db_dump.sql
 ```
 
 2. Copy the cloud server's wordpress `html` directory to your local machine
 
-* @awscli or azucli container
+* @awscli container
 ```
 ssh web 'tar zcf - -C /var/www/ html' | tar zxf - -C ~/workdir/
 ```
